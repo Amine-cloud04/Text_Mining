@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Présentation Projet Text Mining - AMINE MIMIS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    .slide {
+      width: 100vw;
+      min-height: 100vh;
+      padding: 56px 72px;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .shell {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.28);
+    }
+    h1, h2 { margin: 0 0 18px; line-height: 1.08; }
+    h1 { font-size: 3rem; max-width: 860px; }
+    h2 { font-size: 2rem; color: #f8fafc; }
+    p, li { color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
+    ul { margin: 12px 0 0 20px; }
+    .kicker {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .metric {
+      font-size: 3rem;
+      color: #fff;
+      font-weight: 800;
+      margin: 8px 0 0;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .mini {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .footer {
+      position: fixed;
+      left: 72px;
+      right: 72px;
+      bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+    }
+    img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-top: 12px;
+      background: white;
+    }
+    @media print {
+      body { background: white; color: black; }
+      .slide { page-break-after: always; min-height: 100vh; }
+      .shell { box-shadow: none; background: white; border-color: #dbe3ee; }
+      p, li, .footer { color: #334155; }
+      .kicker { background: #e0f2fe; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <div class="shell grid">
+      <div>
+        <div class="kicker">Projet Text Mining</div>
+        <h1>AMINE MIMIS</h1>
+        <p>DATA_INE2_2026 - Pr. EL ASRI Ikram</p>
+        <p>Pipeline complet de text mining sur un corpus réel, avec prétraitement, représentation textuelle, modélisation, évaluation et interprétation.</p>
+      </div>
+      <div class="panel">
+        <div class="mini">Objectif</div>
+        <div class="metric">4 étapes</div>
+        <p>Comprendre, transformer, modéliser et expliquer les textes.</p>
+      </div>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Projet Text Mining</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Objectif</div>
+      <h2>Construire un vrai pipeline de text mining</h2>
+      <ul>
+        <li>travailler sur un corpus réel ;</li>
+        <li>nettoyer les textes de manière propre ;</li>
+        <li>tester plusieurs représentations ;</li>
+        <li>comparer plusieurs modèles ;</li>
+        <li>interpréter les performances.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Objectif</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Dataset</div>
+      <h2>20 Newsgroups</h2>
+      <ul>
+        <li>3 756 documents</li>
+        <li>4 classes : `alt.atheism`, `comp.graphics`, `rec.sport.baseball`, `sci.med`</li>
+        <li>Corpus relativement équilibré</li>
+        <li>Textes réels, bruyants et variés</li>
+      </ul>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Dataset</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell grid">
+      <div>
+        <div class="kicker">Prétraitement</div>
+        <h2>Nettoyage et normalisation</h2>
+        <ul>
+          <li>lowercasing</li>
+          <li>suppression des URLs et e-mails</li>
+          <li>suppression des chiffres et ponctuation</li>
+          <li>stopwords removal</li>
+          <li>stemming</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="mini">But</div>
+        <p>Réduire le bruit et garder le vocabulaire utile à la classification.</p>
+      </div>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Prétraitement</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Représentation</div>
+      <h2>Transformer le texte en features</h2>
+      <ul>
+        <li>Bag of Words</li>
+        <li>TF-IDF</li>
+        <li>N-grams</li>
+        <li>Base de comparaison pour les modèles supervisés</li>
+      </ul>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Représentation</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Modèles</div>
+      <h2>Trois classifieurs comparés</h2>
+      <ul>
+        <li>BoW + MultinomialNB</li>
+        <li>TF-IDF + LogisticRegression</li>
+        <li>TF-IDF + LinearSVC</li>
+      </ul>
+      <img src="../outputs/model_comparison.png" alt="Comparaison des modèles" />
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Modèles</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell grid">
+      <div>
+        <div class="kicker">Résultats</div>
+        <h2>Meilleur modèle</h2>
+        <div class="metric">92.69 %</div>
+        <p>Accuracy du modèle <strong>TF-IDF + LinearSVC</strong>.</p>
+        <ul>
+          <li>Macro F1 : 92.80 %</li>
+          <li>Weighted F1 : 92.72 %</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="mini">Lecture</div>
+        <p>Les erreurs restantes restent limitées et la structure de la matrice de confusion montre une bonne séparation globale des classes.</p>
+      </div>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Résultats</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Interprétation</div>
+      <h2>Termes discriminants et nuages de mots</h2>
+      <img src="../outputs/wordcloud_global.png" alt="Word cloud global" />
+      <img src="../outputs/top_terms.png" alt="Termes discriminants" />
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Interprétation</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Architecture</div>
+      <h2>Pipeline global</h2>
+      <img src="../assets/architecture.png" alt="Architecture du projet" />
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Architecture</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="shell">
+      <div class="kicker">Conclusion</div>
+      <h2>Pipeline robuste et reproductible</h2>
+      <ul>
+        <li>prétraitement cohérent ;</li>
+        <li>TF-IDF très efficace ;</li>
+        <li>LinearSVC performant sur ce corpus ;</li>
+        <li>visualisations utiles pour l’explication.</li>
+      </ul>
+      <p>Pistes futures : lemmatisation, réglage d’hyperparamètres, embeddings modernes, extension du corpus.</p>
+    </div>
+    <div class="footer"><span>AMINE MIMIS</span><span>Conclusion</span></div>
+  </section>
+</body>
+</html>

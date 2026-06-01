@@ -1,0 +1,185 @@
+{
+  "dataset": {
+    "samples": 3756,
+    "classes": 4,
+    "class_counts": {
+      "alt.atheism": 799,
+      "comp.graphics": 973,
+      "rec.sport.baseball": 994,
+      "sci.med": 990
+    },
+    "class_balance_ratio": 1.244055068836045,
+    "avg_tokens": 83.41906283280085,
+    "median_tokens": 33.0,
+    "avg_chars": 1123.333599574015,
+    "missing_text_rows": 0
+  },
+  "models": [
+    {
+      "name": "BoW + MultinomialNB",
+      "accuracy": 0.9175531914893617,
+      "macro_f1": 0.9180313637467836,
+      "weighted_f1": 0.9177069880167131,
+      "precision": 0.9199318702030258,
+      "recall": 0.9175531914893617
+    },
+    {
+      "name": "TF-IDF + LogisticRegression",
+      "accuracy": 0.913563829787234,
+      "macro_f1": 0.9147816588365825,
+      "weighted_f1": 0.9138705762096464,
+      "precision": 0.9179842637117027,
+      "recall": 0.913563829787234
+    },
+    {
+      "name": "TF-IDF + LinearSVC",
+      "accuracy": 0.9268617021276596,
+      "macro_f1": 0.9280004918067164,
+      "weighted_f1": 0.9272073351240155,
+      "precision": 0.9303551637732332,
+      "recall": 0.9268617021276596
+    }
+  ],
+  "best_model": {
+    "name": "TF-IDF + LinearSVC",
+    "accuracy": 0.9268617021276596,
+    "macro_f1": 0.9280004918067164,
+    "weighted_f1": 0.9272073351240155,
+    "precision": 0.9303551637732332,
+    "recall": 0.9268617021276596,
+    "confusion_matrix": [
+      [
+        148,
+        4,
+        5,
+        3
+      ],
+      [
+        0,
+        180,
+        13,
+        2
+      ],
+      [
+        3,
+        1,
+        193,
+        2
+      ],
+      [
+        3,
+        5,
+        14,
+        176
+      ]
+    ]
+  },
+  "class_labels": [
+    "alt.atheism",
+    "comp.graphics",
+    "rec.sport.baseball",
+    "sci.med"
+  ],
+  "top_vocabulary": [
+    [
+      "imag",
+      1801
+    ],
+    [
+      "don",
+      1448
+    ],
+    [
+      "use",
+      1236
+    ],
+    [
+      "year",
+      1185
+    ],
+    [
+      "just",
+      1144
+    ],
+    [
+      "file",
+      1141
+    ],
+    [
+      "peopl",
+      1105
+    ],
+    [
+      "doe",
+      1020
+    ],
+    [
+      "graphic",
+      941
+    ],
+    [
+      "program",
+      913
+    ],
+    [
+      "jpeg",
+      815
+    ],
+    [
+      "look",
+      806
+    ],
+    [
+      "post",
+      805
+    ],
+    [
+      "work",
+      788
+    ],
+    [
+      "point",
+      750
+    ],
+    [
+      "god",
+      750
+    ],
+    [
+      "game",
+      746
+    ],
+    [
+      "thing",
+      724
+    ],
+    [
+      "run",
+      716
+    ],
+    [
+      "believ",
+      700
+    ],
+    [
+      "bit",
+      695
+    ],
+    [
+      "format",
+      694
+    ],
+    [
+      "read",
+      688
+    ],
+    [
+      "tri",
+      684
+    ],
+    [
+      "inform",
+      680
+    ]
+  ]
+}
