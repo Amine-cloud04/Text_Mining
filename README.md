@@ -1,15 +1,52 @@
-# Projet Text Mining - Amine Mimis
+# Projet Text Mining
 
-This repository contains a complete, reproducible text-mining project built on a real public corpus from `scikit-learn`:
+**Étudiant :** AMINE MIMIS  
+**Encadrante :** Pr. EL ASRI Ikram  
+**Module :** DATA_INE2_2026
 
-- dataset understanding and corpus profiling
-- preprocessing pipeline
-- text representations: Bag of Words, TF-IDF, and n-grams
-- model training and evaluation
-- visualizations and architecture diagram
-- report and presentation material in French
+Ce dépôt contient un projet complet de text mining réalisé sur un corpus réel, avec une chaîne de traitement reproductible depuis les données brutes jusqu’aux résultats finaux.
 
-## Run
+## Contenu du projet
+
+- analyse et compréhension du corpus ;
+- prétraitement du texte ;
+- représentation des documents avec `Bag of Words`, `TF-IDF` et `n-grams` ;
+- entraînement et comparaison de plusieurs modèles ;
+- évaluation avec `accuracy`, `precision`, `recall` et `F1-score` ;
+- visualisations pour l’interprétation des résultats ;
+- schéma d’architecture du pipeline.
+
+## Corpus utilisé
+
+Le projet s’appuie sur le jeu de données public `20 Newsgroups` fourni par `scikit-learn`.
+
+Les classes retenues sont :
+
+- `alt.atheism`
+- `comp.graphics`
+- `rec.sport.baseball`
+- `sci.med`
+
+## Résultats principaux
+
+- Nombre de documents : `3 756`
+- Nombre de classes : `4`
+- Meilleur modèle : `TF-IDF + LinearSVC`
+- Accuracy : `92.69 %`
+- Macro F1 : `92.80 %`
+
+## Structure du dépôt
+
+- `src/` : code Python du pipeline text mining ;
+- `outputs/` : figures, métriques et résultats générés ;
+- `assets/` : schéma d’architecture ;
+- `presentation/` : support de présentation ;
+- `report/` : rapport du projet ;
+- `requirements.txt` : dépendances Python.
+
+## Exécution
+
+Créer l’environnement virtuel puis lancer le script principal :
 
 ```bash
 python3 -m venv .venv
@@ -17,11 +54,8 @@ python3 -m venv .venv
 .venv/bin/python src/text_mining_project.py
 ```
 
-The script writes figures, metrics, and analysis artifacts to `outputs/`.
+Les résultats sont écrits automatiquement dans `outputs/`.
 
-## Deliverables
+## Remarque
 
-- `report/` contains the written project report
-- `presentation/` contains the slide outline
-- `assets/` contains the architecture diagram
-- `outputs/` contains generated figures and metrics
+Le projet a été conçu pour être clair, reproductible et directement exploitable pour une soutenance ou un dépôt Moodle.
